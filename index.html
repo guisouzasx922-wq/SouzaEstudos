@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENEM Estudos — Questões adaptativas e redação corrigida por IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+
+    <header class="site-header" id="siteHeader">
+        <div class="header-bar">
+            <div class="brand">
+                <h1>ENEM Estudos</h1>
+            </div>
+
+            <nav class="materias" aria-label="Disciplinas">
+                <ul id="materiasList"></ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#planos" class="btn btn-ghost">Planos</a>
+
+                <div class="auth-area" id="authArea">
+                    <div id="googleBtnContainer" class="google-btn-slot"></div>
+                    <div class="user-chip" id="userChip" style="display:none;">
+                        <img id="userAvatar" class="user-avatar" alt="" width="28" height="28">
+                        <span id="userName" class="user-name"></span>
+                        <button class="user-signout" id="signOutBtn" type="button" aria-label="Sair da conta">Sair</button>
+                    </div>
+                </div>
+
+                <a href="#redacao" class="btn btn-primary">Começar grátis</a>
+                <button class="menu-toggle btn btn-ghost" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu de disciplinas">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav id="mobileMenu" class="container" style="display:none; padding-bottom:16px;" aria-label="Disciplinas (mobile)"></nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Questões adaptativas · redação corrigida por IA · dashboard de progresso</span>
+                    <h2>O sistema ajusta a <em>dificuldade</em>. Você só precisa continuar respondendo.</h2>
+                    <p class="lead">Filtre questões por disciplina, receba feedback na hora e veja o algoritmo adaptar o nível conforme seu desempenho. Envie redações e receba nota de 0 a 1000, competência por competência.</p>
+                    <div class="hero-ctas">
+                        <a href="#redacao" class="btn btn-primary btn-lg">Enviar minha redação</a>
+                        <a href="#planos" class="btn btn-ghost btn-lg">Ver planos</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div><strong>1.000</strong><span>Questões/mês no premium</span></div>
+                        <div><strong>60</strong><span>Correções de redação/mês</span></div>
+                        <div><strong>10</strong><span>Disciplinas do Ensino Médio</span></div>
+                        <div><strong>5</strong><span>Competências avaliadas</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-art reveal">
+                    <div class="float-badge"><strong>+18 pts</strong>redação, 4ª correção</div>
+                    <svg viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de um livro aberto cujas páginas se transformam em um gráfico de barras ascendente">
+                        <defs>
+                            <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" stop-color="#2E8577"/>
+                                <stop offset="100%" stop-color="#6FC2B4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M40 300 Q 240 260 440 300 L 440 320 Q 240 280 40 320 Z" fill="#14213D"/>
+                        <path d="M40 300 Q 240 260 240 268 L 240 90 Q 240 82 232 84 Q 130 100 44 130 Q 40 132 40 138 Z" fill="#FBF8F2" stroke="#E6E0D4"/>
+                        <path d="M440 300 Q 240 260 240 268 L 240 90 Q 240 82 248 84 Q 350 100 436 130 Q 440 132 440 138 Z" fill="#FFFFFF" stroke="#E6E0D4"/>
+                        <g stroke="#D8D0BE" stroke-width="2">
+                            <line x1="70" y1="150" x2="200" y2="128"/>
+                            <line x1="70" y1="175" x2="200" y2="153"/>
+                            <line x1="70" y1="200" x2="200" y2="178"/>
+                            <line x1="280" y1="128" x2="410" y2="150"/>
+                            <line x1="280" y1="153" x2="410" y2="175"/>
+                        </g>
+                        <rect x="300" y="230" width="26" height="60" rx="4" fill="url(#barGrad)"/>
+                        <rect x="336" y="200" width="26" height="90" rx="4" fill="url(#barGrad)"/>
+                        <rect x="372" y="160" width="26" height="130" rx="4" fill="url(#barGrad)"/>
+                        <rect x="408" y="115" width="26" height="175" rx="4" fill="#F2A93B"/>
+                        <circle cx="421" cy="98" r="9" fill="#F2A93B"/>
+                        <path d="M413 100 L421 94 L429 100" stroke="#14213D" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="questoes" class="alt">
+            <div class="container">
+                <span class="module-tag">Módulo A</span>
+                <div class="section-head reveal">
+                    <h3>Questões e simulados com dificuldade adaptativa</h3>
+                    <p>Filtre por disciplina, responda e receba feedback instantâneo — com resolução comentada pra entender o porquê do erro ou do acerto.</p>
+                </div>
+                <div class="grid-2 reveal">
+                    <ul class="feature-list card">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Filtro por disciplina:</strong> as 10 disciplinas do Ensino Médio, com assuntos específicos dentro de cada uma.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Feedback instantâneo:</strong> ao responder, o sistema já mostra se acertou e qual era a alternativa correta.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Resoluções comentadas:</strong> explicação pedagógica cadastrada pra cada questão.</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Dificuldade adaptativa:</strong> o algoritmo olha suas últimas 5 respostas e ajusta o nível automaticamente.</span></li>
+                    </ul>
+                    <div class="card">
+                        <span class="eyebrow" style="margin-bottom:14px; display:block;">Como o algoritmo decide</span>
+                        <div class="adaptive-visual">
+                            <div class="adaptive-row up">
+                                <span class="pct">≥ 75%</span>
+                                <div class="bar-track"><div class="bar-fill"></div></div>
+                                <small>Sobe o nível</small>
+                            </div>
+                            <div class="adaptive-row down">
+                                <span class="pct">&lt; 35%</span>
+                                <div class="bar-track"><div class="bar-fill"></div></div>
+                                <small>Desce o nível</small>
+                            </div>
+                        </div>
+                        <p style="font-size:0.83rem; color:var(--ink-soft); margin-top:16px;">Baseado na taxa de acerto das últimas 5 questões respondidas. Entre 35% e 75%, o nível atual é mantido.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="redacao">
+            <div class="container">
+                <span class="module-tag">Módulo B</span>
+                <div class="section-head reveal">
+                    <h3>Corretor inteligente de redações</h3>
+                    <p>Escreva com base em temas cadastrados e receba nota de 0 a 1000 — em múltiplos de 40 por competência — avaliada pelas 5 competências oficiais do ENEM, segundo a matriz de referência do INEP.</p>
+                </div>
+
+                <div class="redacao-toolbar reveal">
+                    <span class="usage-pill" id="usagePill">Faça login pra corrigir sua redação</span>
+                    <button class="btn btn-outline btn-sm" id="openAiConfig" type="button">Configurar IA</button>
+                </div>
+
+                <div class="grid-2 reveal">
+                    <div class="editor-card">
+                        <div>
+                            <label for="tema-select">Tema cadastrado</label>
+                            <select id="tema-select" class="tema-select">
+                                <option value="A persistência da violência contra a mulher na sociedade brasileira">A persistência da violência contra a mulher na sociedade brasileira</option>
+                                <option value="Desafios para a valorização de comunidades e povos tradicionais no Brasil">Desafios para a valorização de comunidades e povos tradicionais no Brasil</option>
+                                <option value="Manipulação do comportamento do usuário pelo controle de dados na internet">Manipulação do comportamento do usuário pelo controle de dados na internet</option>
+                                <option value="Caminhos para combater a discriminação no mercado de trabalho brasileiro">Caminhos para combater a discriminação no mercado de trabalho brasileiro</option>
+                                <option value="Desafios para o enfrentamento da invisibilidade do trabalho de cuidado no Brasil">Desafios para o enfrentamento da invisibilidade do trabalho de cuidado no Brasil</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="redacao-texto">Sua redação</label>
+                            <textarea id="redacao-texto" placeholder="Comece a escrever ou cole sua redação aqui…"></textarea>
+                        </div>
+                        <div class="editor-meta">
+                            <span class="word-counter" id="wordCounter">
+                                <span class="dot"></span>
+                                <span id="wordCountText">0 palavras</span>
+                            </span>
+                            <button class="btn btn-primary" id="enviarRedacao">Enviar para correção</button>
+                        </div>
+                        <p class="editor-hint" id="editorHint"></p>
+                    </div>
+
+                    <div class="card result-card">
+                        <span class="eyebrow" style="margin-bottom:16px; display:block;">Devolutiva por IA · matriz INEP</span>
+
+                        <div class="result-empty" id="resultEmpty">
+                            <p>Envie uma redação pra ver aqui a nota por competência e os comentários gerados pela IA.</p>
+                        </div>
+
+                        <div class="result-loading" id="resultLoading" style="display:none;">
+                            <div class="spinner" aria-hidden="true"></div>
+                            <p>Avaliando as 5 competências do ENEM…</p>
+                        </div>
+
+                        <div class="result-error" id="resultError" style="display:none;"></div>
+
+                        <div class="competencias" id="competenciasBox" style="display:none;">
+                            <div class="comp-row"><span class="name">I · Norma culta</span><div class="comp-track"><div class="comp-fill" id="fill-c1" style="width:0%;"></div></div><span class="score" id="score-c1">0/200</span></div>
+                            <div class="comp-row"><span class="name">II · Compreensão do tema</span><div class="comp-track"><div class="comp-fill" id="fill-c2" style="width:0%;"></div></div><span class="score" id="score-c2">0/200</span></div>
+                            <div class="comp-row"><span class="name">III · Organização de argumentos</span><div class="comp-track"><div class="comp-fill" id="fill-c3" style="width:0%;"></div></div><span class="score" id="score-c3">0/200</span></div>
+                            <div class="comp-row"><span class="name">IV · Coesão</span><div class="comp-track"><div class="comp-fill" id="fill-c4" style="width:0%;"></div></div><span class="score" id="score-c4">0/200</span></div>
+                            <div class="comp-row"><span class="name">V · Proposta de intervenção</span><div class="comp-track"><div class="comp-fill" id="fill-c5" style="width:0%;"></div></div><span class="score" id="score-c5">0/200</span></div>
+                        </div>
+                        <div class="comp-total" id="compTotal" style="display:none;">
+                            <span>Nota final</span>
+                            <strong id="notaFinal">0<span style="font-family:var(--font-body); font-size:1rem; color:var(--ink-soft);">/1000</span></strong>
+                        </div>
+                        <div class="parecer-geral" id="parecerGeral" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal-overlay" id="aiConfigModal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="aiConfigTitle">
+            <div class="modal-card">
+                <h4 id="aiConfigTitle">Configurar correção por IA</h4>
+                <p class="modal-desc">Informe uma chave de API da OpenAI (modelo <code>gpt-4o-mini</code>, o mesmo recomendado na análise de custos da proposta) pra ativar a correção automática de redações. A chave fica salva só neste navegador, nunca é enviada pra nenhum outro servidor.</p>
+                <label for="openaiKeyInput">Chave de API (OpenAI)</label>
+                <input type="password" id="openaiKeyInput" placeholder="sk-...">
+                <div class="modal-actions">
+                    <button class="btn btn-ghost" id="clearAiKey" type="button">Remover chave</button>
+                    <button class="btn btn-primary" id="saveAiKey" type="button">Salvar</button>
+                </div>
+                <button class="modal-close" id="closeAiConfig" type="button" aria-label="Fechar">&times;</button>
+            </div>
+        </div>
+
+        <section id="dashboard" class="alt">
+            <div class="container">
+                <span class="module-tag">Módulo C</span>
+                <div class="section-head reveal">
+                    <h3>Dashboard e acompanhamento de desempenho</h3>
+                    <p>Progresso por matéria e histórico completo das últimas questões respondidas e redações enviadas.</p>
+                </div>
+                <div class="grid-2 reveal">
+                    <div class="card">
+                        <span class="eyebrow" style="margin-bottom:6px; display:block;">Acertos por disciplina</span>
+                        <div class="dash-chart">
+                            <div class="dash-bar"><span class="pct">82%</span><div class="fill" style="height:82%;"></div><span class="label">Matemática</span></div>
+                            <div class="dash-bar"><span class="pct">64%</span><div class="fill" style="height:64%;"></div><span class="label">Linguagens</span></div>
+                            <div class="dash-bar"><span class="pct">71%</span><div class="fill" style="height:71%;"></div><span class="label">Biologia</span></div>
+                            <div class="dash-bar"><span class="pct">55%</span><div class="fill" style="height:55%;"></div><span class="label">Física</span></div>
+                            <div class="dash-bar"><span class="pct">90%</span><div class="fill" style="height:90%;"></div><span class="label">Química</span></div>
+                            <div class="dash-bar"><span class="pct">68%</span><div class="fill" style="height:68%;"></div><span class="label">História</span></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <span class="eyebrow" style="margin-bottom:6px; display:block;">Histórico recente</span>
+                        <div class="history-list">
+                            <div class="history-item"><span>Química · Estequiometria</span><span class="status ok">Acertou</span></div>
+                            <div class="history-item"><span>Redação · Tema: Mobilidade urbana</span><span class="status ok">840/1000</span></div>
+                            <div class="history-item"><span>Física · Termologia</span><span class="status no">Errou</span></div>
+                            <div class="history-item"><span>Matemática · Progressões</span><span class="status ok">Acertou</span></div>
+                            <div class="history-item"><span>Linguagens · Figuras de Linguagem</span><span class="status no">Errou</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="admin">
+            <div class="container">
+                <span class="module-tag">Módulo D</span>
+                <div class="section-head reveal">
+                    <h3>Portal de ingestão de questões</h3>
+                    <p>Área exclusiva do administrador da plataforma pra alimentar o banco de dados: disciplina, ano, fonte, enunciado, 5 alternativas, alternativa correta, explicação pedagógica e nível de dificuldade.</p>
+                </div>
+                <div class="admin-mock reveal">
+                    <div class="bar"><span class="dot"></span> painel-admin.enemestudos.com.br / cadastro de questão</div>
+                    <div class="admin-fields">
+                        <div class="f">Disciplina: Química</div>
+                        <div class="f">Ano: 2023</div>
+                        <div class="f">Fonte: ENEM</div>
+                        <div class="f">Dificuldade: Médio</div>
+                        <div class="f" style="grid-column: 1 / -1;">Enunciado: "Considerando a reação de combustão completa do etanol…"</div>
+                        <div class="f">Alternativa A</div>
+                        <div class="f">Alternativa B</div>
+                        <div class="f">Alternativa C ✓ correta</div>
+                        <div class="f">Alternativa D</div>
+                        <div class="f" style="grid-column: 1 / -1;">Explicação pedagógica: campo de texto livre</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="planos" class="alt">
+            <div class="container">
+                <span class="module-tag">Módulo E</span>
+                <div class="section-head reveal">
+                    <h3>Planos e regras de assinatura</h3>
+                    <p>Sem contrato de fidelidade — o plano premium renova por ciclo de cobrança e os limites de questões e redações são redefinidos automaticamente a cada novo ciclo.</p>
+                </div>
+
+                <div class="plans-toggle reveal" role="group" aria-label="Ciclo de cobrança">
+                    <button class="active" id="toggleMensal" aria-pressed="true">Mensal</button>
+                    <button id="toggleAnual" aria-pressed="false">Anual <span class="save-tag">-50%</span></button>
+                </div>
+
+                <div class="plans-grid reveal">
+                    <div class="plan-card">
+                        <h4>Gratuito</h4>
+                        <div class="plan-price">R$ 0</div>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Criação de conta rápida, com login via Google</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>10 questões pra experimentar a plataforma</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>1 redação corrigida, sem custo</li>
+                        </ul>
+                        <p class="plan-note">Ao esgotar o limite, você é direcionado ao paywall informativo.</p>
+                        <a href="#redacao" class="btn btn-outline">Criar conta grátis</a>
+                    </div>
+
+                    <div class="plan-card premium">
+                        <h4>Premium</h4>
+                        <div class="plan-price" id="premiumPrice">R$ 29,90<span>/mês</span></div>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Acesso mensal a 1.000 questões</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>60 correções de redação via IA por mês</li>
+                            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Limites redefinidos a cada ciclo de cobrança</li>
+                        </ul>
+                        <p class="plan-note" id="planoNota">Cobrança recorrente no cartão de crédito.</p>
+                        <a href="#" class="btn btn-primary">Assinar premium</a>
+                    </div>
+                </div>
+
+                <div class="pix-strip reveal">
+                    <div class="icon">PIX</div>
+                    <p><strong>PIX dinâmico:</strong> QR Code gerado na hora pra liberação imediata do plano — pensado pra quem ainda não tem cartão de crédito próprio.</p>
+                </div>
+
+                <div class="credit-cta reveal">
+                    <div>
+                        <strong>Acabaram as correções do mês?</strong>
+                        <p>Compre créditos avulsos via PIX: um pacote com +10 correções de redação por apenas R$ 5,00.</p>
+                    </div>
+                    <a href="#" class="btn btn-primary">Comprar créditos</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="escolas">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Licenciamento escolar</span>
+                    <h3>Também dá pra levar pra escola ou pro cursinho</h3>
+                    <p>Contas em lote pra instituições, com o mesmo painel de ingestão liberado pra cadastrar listas de exercícios específicas.</p>
+                </div>
+                <div class="b2b-grid reveal">
+                    <div class="b2b-card">
+                        <span class="price-tag">a partir de R$ 5,00/aluno ativo/mês</span>
+                        <h4>Colégios de Ensino Médio</h4>
+                        <p>A escola contrata a plataforma como ferramenta oficial de contraturno, com valor reduzido por aluno.</p>
+                    </div>
+                    <div class="b2b-card">
+                        <span class="price-tag">material complementar</span>
+                        <h4>Cursinhos pré-vestibular</h4>
+                        <p>Integração como apoio pra simulados rápidos e redações semanais em turmas grandes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="alt">
+            <div class="container">
+                <details class="stake-panel reveal">
+                    <summary class="stake-summary">
+                        Por trás do produto — stack, custos e cronograma
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="stake-body">
+                        <div>
+                            <h5>Arquitetura</h5>
+                            <div class="stack-pills">
+                                <span>React + Vite</span><span>TypeScript</span><span>Tailwind CSS</span><span>Wouter</span>
+                                <span>tRPC</span><span>Express (Node.js)</span><span>Drizzle ORM</span><span>MySQL</span>
+                                <span>LLM API — correção de redação</span>
+                            </div>
+                            <p style="font-size:0.83rem; color:var(--ink-soft); margin-top:10px;">Tipagem estrita ponta a ponta via tRPC: mudanças no schema do backend aparecem como erro de compilação ou autocomplete direto no frontend.</p>
+                        </div>
+
+                        <div>
+                            <h5>Viabilidade da IA (GPT-4o-mini)</h5>
+                            <table class="cost-table">
+                                <thead><tr><th>Modelo</th><th>Entrada /1M tokens</th><th>Saída /1M tokens</th><th>Custo por correção</th></tr></thead>
+                                <tbody>
+                                    <tr><td>GPT-4o-mini (recomendado)</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">R$ 0,0035</td></tr>
+                                    <tr><td>GPT-4o (alta performance)</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">R$ 0,0577</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="margin-note">60 correções/mês custam <strong>R$ 0,21</strong> por usuário premium — frente a uma mensalidade de mercado entre R$ 9,90 e R$ 29,90, a margem operacional passa de <strong>98%</strong>.</p>
+                        </div>
+
+                        <div>
+                            <h5>Cronograma estimado</h5>
+                            <ul class="roadmap">
+                                <li><span class="fase">Fase 1</span><span>Infraestrutura e DB — setup do Drizzle ORM e migrations, incluindo campo de tier de assinatura.</span><span class="prazo">4 semanas</span></li>
+                                <li><span class="fase">Fase 2</span><span>Motor backend & APIs — roteadores tRPC, controle de limites e algoritmo adaptativo.</span><span class="prazo">5 semanas</span></li>
+                                <li><span class="fase">Fase 3</span><span>Frontend & UX/UI — landing page, área do aluno, editor de redação, paywall e painel do cliente.</span><span class="prazo">5 semanas</span></li>
+                                <li><span class="fase">Fase 4</span><span>Testes & entrega — integração da correção por IA, testes unitários de trial e entrega final.</span><span class="prazo">3 semanas</span></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h5>Fora do escopo desta entrega</h5>
+                            <ul class="scope-out">
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Gateway de pagamento real — o checkout é demonstrativo, sem integração com Stripe, Mercado Pago ou Asaas nesta fase.</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Apps nativos — apenas web responsiva; sem app dedicado na App Store ou Google Play.</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Banco de questões — o portal de cadastro é entregue, mas abastecê-lo é responsabilidade do contratante.</li>
+                                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tutoria humana — a correção de redação é feita exclusivamente por IA, sem interface para corretores humanos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Dúvidas</span>
+                    <h3>Perguntas frequentes</h3>
+                </div>
+                <div class="reveal" id="faqList">
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false">Como funciona a dificuldade adaptativa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+                        <div class="faq-a"><p>O sistema olha sua taxa de acerto nas últimas 5 questões. Acima de 75%, o nível sobe; abaixo de 35%, o nível desce. Entre esses valores, o nível se mantém.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false">Como a redação é corrigida?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+                        <div class="faq-a"><p>Por inteligência artificial, avaliando as 5 competências oficiais do ENEM e gerando uma nota de 0 a 1000 pontos, em múltiplos de 40 por competência, com comentários específicos.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false">Os limites de questões e redações acumulam de um mês pro outro?</button>
+                        <div class="faq-a"><p>Não. Os limites do plano premium são redefinidos a cada novo ciclo de cobrança — o que não for usado não acumula, mas dá pra comprar créditos avulsos se precisar de mais correções.</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" aria-expanded="false">Dá pra pagar sem cartão de crédito?</button>
+                        <div class="faq-a"><p>Sim — o plano premium também pode ser liberado via PIX dinâmico, com QR Code gerado na hora.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">EE</div>
+                <h1>ENEM Estudos</h1>
+            </div>
+            <small>&copy; 2026 ENEM Estudos — blueprint de produto, entrega fictícia de proposta técnica.</small>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
